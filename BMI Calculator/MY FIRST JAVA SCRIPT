@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title> JavaScript Page </title>
+
+<script>
+// This is a single line JS comment
+/* This is a multiple
+line JS comment
+1. JS is case sesitive
+2. JS needs to be written with the <script> tags
+3. <script> can be written within the <head> and <body>
+4. Every JS statement ends with a semi-coloum ;
+*/
+
+/* Output in JS
+
+1. document.write
+*/
+
+document.write("hello world");
+
+
+</script>
+
+</head>
+
+<body>
+
+
+
+</body>
+
+</html>

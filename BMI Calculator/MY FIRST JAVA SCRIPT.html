@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple BMI Calculator</title>
+</head>
+<body>
+    <h2>BMI Calculator</h2>
+    <input type="number" id="weight" placeholder="Weight (kg)">
+    <input type="number" id="height" placeholder="Height (m)">
+    <button onclick="calculateBMI()">Calculate BMI</button>
+    <p id="result"></p>
+
+    <script>
+        function calculateBMI() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value) / 100; // Convert cm to meters
+            if (isNaN(weight) || isNaN(height) || height === 0) {
+                document.getElementById('result').innerText = 'Please enter valid numbers';
+                return;
+            }
+            const bmi = weight / (height * height);
+            document.getElementById('result').innerText = `Your BMI is ${bmi.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>
