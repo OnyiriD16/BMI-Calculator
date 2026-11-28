@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f6fb">
+    <meta name="description" content="A clear, responsive adult BMI calculator with metric and imperial inputs.">
+    <title>BMI Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="BMI Calculator home">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>BMI <span class="brand-light">Calculator</span></span>
+      </a>
+      <span class="header-note">A simple adult health measure</span>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">BODY MASS INDEX</p>
+        <h1 id="page-title">Understand your BMI.</h1>
+        <p class="intro-copy">Enter your height and weight to calculate your body mass index.</p>
+      </section>
+
+      <section class="calculator" aria-label="BMI calculator">
+        <form id="bmi-form" novalidate>
+          <div class="form-heading">
+            <div>
+              <h2>Your measurements</h2>
+              <p>Choose units and enter your details.</p>
+            </div>
+            <div class="unit-toggle" role="group" aria-label="Measurement units">
+              <button class="unit-button is-active" type="button" data-unit="metric" aria-pressed="true">Metric</button>
+              <button class="unit-button" type="button" data-unit="imperial" aria-pressed="false">Imperial</button>
+            </div>
+          </div>
+
+          <div class="input-panel" id="metric-panel">
+            <label class="field">
+              <span>Weight</span>
+              <span class="input-wrap">
+                <input id="weight-kg" name="weight-kg" type="number" min="1" max="500" step="0.1" inputmode="decimal" placeholder="e.g. 70" autocomplete="off">
+                <span class="unit">kg</span>
+              </span>
+            </label>
+            <label class="field">
+              <span>Height</span>
+              <span class="input-wrap">
+                <input id="height-cm" name="height-cm" type="number" min="50" max="260" step="0.1" inputmode="decimal" placeholder="e.g. 170" autocomplete="off">
+                <span class="unit">cm</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="input-panel" id="imperial-panel" hidden>
+            <fieldset class="measurement-group">
+              <legend>Weight</legend>
+              <label class="field compact-field">
+                <span class="visually-hidden">Stone</span>
+                <span class="input-wrap">
+                  <input id="weight-st" name="weight-st" type="number" min="0" max="80" step="1" inputmode="numeric" placeholder="e.g. 11" autocomplete="off">
+                  <span class="unit">st</span>
+                </span>
+              </label>
+              <label class="field compact-field">
+                <span class="visually-hidden">Pounds</span>
+                <span class="input-wrap">
+                  <input id="weight-lb" name="weight-lb" type="number" min="0" max="13" step="0.1" inputmode="decimal" placeholder="e.g. 0" autocomplete="off">
+                  <span class="unit">lb</span>
+                </span>
+              </label>
+            </fieldset>
+            <fieldset class="measurement-group">
+              <legend>Height</legend>
+              <label class="field compact-field">
+                <span class="visually-hidden">Feet</span>
+                <span class="input-wrap">
+                  <input id="height-ft" name="height-ft" type="number" min="1" max="8" step="1" inputmode="numeric" placeholder="e.g. 5" autocomplete="off">
+                  <span class="unit">ft</span>
+                </span>
+              </label>
+              <label class="field compact-field">
+                <span class="visually-hidden">Inches</span>
+                <span class="input-wrap">
+                  <input id="height-in" name="height-in" type="number" min="0" max="11.9" step="0.1" inputmode="decimal" placeholder="e.g. 7" autocomplete="off">
+                  <span class="unit">in</span>
+                </span>
+              </label>
+            </fieldset>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button class="calculate-button" type="submit">Calculate BMI <span aria-hidden="true">→</span></button>
+        </form>
+
+        <section class="result-card" id="result-card" aria-live="polite" aria-atomic="true">
+          <div class="result-placeholder" id="result-placeholder">
+            <span class="result-icon" aria-hidden="true">↗</span>
+            <h2>Your result will appear here</h2>
+            <p>Your measurements are used only in this browser.</p>
+          </div>
+          <div class="result-content" id="result-content" hidden>
+            <div class="result-topline">
+              <div>
+                <p class="eyebrow">YOUR BMI</p>
+                <p class="result-number" id="bmi-value">—</p>
+              </div>
+              <span class="category-pill" id="bmi-category">—</span>
+            </div>
+            <p class="result-summary" id="result-summary"></p>
+            <div class="scale" aria-label="General adult BMI categories">
+              <div class="scale-segment underweight" title="Underweight"></div>
+              <div class="scale-segment healthy" title="Healthy weight"></div>
+              <div class="scale-segment overweight" title="Overweight"></div>
+              <div class="scale-segment obesity" title="Obese"></div>
+              <span class="scale-marker" id="scale-marker" aria-hidden="true"></span>
+            </div>
+            <div class="scale-labels" aria-hidden="true">
+              <span>Underweight</span><span>Healthy</span><span>Overweight</span><span>Obese</span>
+            </div>
+            <p class="formula" id="formula"></p>
+          </div>
+        </section>
+      </section>
+
+      <aside class="notice">
+        <span class="notice-mark" aria-hidden="true">i</span>
+        <p><strong>For adults aged 18 and over.</strong> BMI is a screening measure, not a diagnosis. It cannot distinguish muscle from fat, and general categories may not suit everyone. For context, see the <a href="https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults" target="_blank" rel="noreferrer">NHS adult BMI guidance</a>.</p>
+      </aside>
+    </main>
+
+    <footer class="site-footer">Made as a small, self-contained web project · No data is stored or sent</footer>
+  </body>
+</html>
